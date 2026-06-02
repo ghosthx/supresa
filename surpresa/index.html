@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(rgba(80, 0, 0, .75),
+                    rgba(0, 0, 0, .9)),
+                url("fundo.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            color: white;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* =========================
+           CARTA
+        ========================= */
+
+        .carta {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: auto;
+            cursor: pointer;
+            transition: transform .4s;
+        }
+
+        .carta:hover {
+            transform: scale(1.05);
+        }
+
+        .corpo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #a00000;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+        }
+
+        .tampa {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #d60000;
+            clip-path: polygon(0 0, 50% 60%, 100% 0);
+            transform-origin: top;
+            transition: .8s;
+            z-index: 2;
+        }
+
+        .carta:hover .tampa {
+            transform: rotateX(180deg);
+        }
+
+        .selo {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            left: 50%;
+            top: 55%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+
+            border-radius: 50%;
+            overflow: hidden;
+
+            border: 3px solid white;
+
+            box-shadow:
+                0 0 10px rgba(255, 255, 255, .3),
+                0 0 20px rgba(255, 0, 0, .5);
+        }
+
+        .selo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .texto-carta {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            z-index: 3;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* =========================
+           CONTEÚDO
+        ========================= */
+
+        .conteudo {
+            display: none;
+            animation: aparecer 1s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .titulo {
+            margin-bottom: 25px;
+            font-size: 3rem;
+            color: #ff4d4d;
+            text-align: center;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 1.1rem;
+
+            text-align: center;
+        }
+
+        .card p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .player {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .music-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 20px;
+            width: 320px;
+            backdrop-filter: blur(10px);
+
+            text-align: center;
+        }
+
+        .music-card img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, .5);
+        }
+
+        .music-card h3 {
+            margin-bottom: 15px;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        @media(max-width:600px) {
+
+            .titulo {
+                font-size: 2rem;
+            }
+
+            .card {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .carta {
+                width: 250px;
+                height: 170px;
+            }
+        }
+
+        .spotify-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        #playBtn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+             background: #bb0000; /* #1DB954; */
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        #playBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #progress {
+            flex: 1;
+            height: 5px;
+            appearance: none;
+            background: rgba(255, 255, 255, .2);
+            border-radius: 10px;
+        }
+
+        #progress::-webkit-slider-thumb {
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- CARTA -->
+
+        <div id="botao" class="carta">
+
+            <div class="corpo"></div>
+
+            <div class="tampa"></div>
+
+            <div class="selo">
+                <img src="foto-selo.jpg" alt="Foto">
+            </div>
+
+            <div class="texto-carta">
+                Abrir Carta
+            </div>
+
+        </div>
+
+        <!-- CONTEÚDO -->
+
+        <div class="conteudo" id="conteudo">
+
+            <h1 class="titulo">
+                Feliz Aniversário Yayas!!
+            </h1>
+
+            <div class="card">
+
+                <p>
+                    Hoje é o dia de uma das pessoas mais importantes da minha vida,
+                    q no caso é vc KKKJ.
+                    <br>
+                    Quero q continue sendo essa mulher forte, gentil e incrível
+                    q eu tive a sorte de conhecer e q tenho tanto orgulho.
+                    N permita q todas essas confusões q está acontecendo ultimamente
+                    te mude qm vc é, pq é justamente o seu jeitinho de ser
+                    q te torna tão especial.
+                    <br>
+                    Sabia q sempre q for necessário apoio,
+                    eu estarei aq para te ajudar, como sempre fiz.
+                    E se vacilarem cntg eu bato neles🤟🏻😝.
+                    <br>
+                    Desejo q todos os seus sonhos se realizem,
+                    q a sua vida tenha infinitas bençãos,
+                    conquistas, felicidade e q Deus esteja sempre iluminando
+                    e guiando cada passo do seu caminho.
+                    <br>
+                    Obrigado por ser essa pessoa tão importante para mim.
+                    Vc merece tudo de lindo q existe nesse mundo, lindona.
+                    <br>
+                    Feliz aniversário, vampirinha🧛🏻‍♀️
+                    <br>
+
+                    <strong>Te amo🌹</strong>
+                </p>
+
+            </div>
+
+            <div class="player">
+
+                <div class="music-card">
+
+                    <img src="foto.jpg" alt="Foto dela">
+
+                    <h3>
+                        Die for You
+                        <br>
+                        The Weeknd
+                    </h3>
+
+                    <div class="spotify-player">
+
+                        <button id="playBtn">
+                            ▶
+                        </button>
+
+                        <input type="range" id="progress" value="0" min="0" max="100">
+
+                    </div>
+
+                    <audio id="musica">
+                        <source src="musica.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const botao = document.getElementById("botao");
+        const conteudo = document.getElementById("conteudo");
+        const musica = document.getElementById("musica");
+
+        botao.addEventListener("click", () => {
+
+            botao.style.transform = "scale(0)";
+
+            setTimeout(() => {
+
+                botao.style.display = "none";
+                conteudo.style.display = "block";
+
+                musica.play();
+
+            }, 500);
+
+        });
+
+        const playBtn = document.getElementById("playBtn");
+        const progress = document.getElementById("progress");
+
+        playBtn.addEventListener("click", () => {
+
+            if (musica.paused) {
+                musica.play();
+                playBtn.innerHTML = "❚❚";
+            } else {
+                musica.pause();
+                playBtn.innerHTML = "▶";
+            }
+
+        });
+
+        musica.addEventListener("timeupdate", () => {
+
+            const porcentagem =
+                (musica.currentTime / musica.duration) * 100;
+
+            progress.value = porcentagem || 0;
+        });
+
+        progress.addEventListener("input", () => {
+
+            musica.currentTime =
+                (progress.value / 100) * musica.duration;
+        });
+    </script>
+
+</body>
+
+</html>
